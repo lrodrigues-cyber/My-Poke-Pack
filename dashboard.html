@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard</title>
+
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="stylesheet" href="/static/dashboard.css" />
+  
+</head>
+
+<body>
+  <main class="page">
+
+    <img class="logo" src="/static/Pokemon-Logo.jpg" alt="Pokémon" />
+
+    <section class="dashboard-container">
+
+      <h1 class="title">Dashboard utilisateur</h1>
+
+      <div class="stats-box">
+        Bonjour <strong>{{.Username}}</strong><br/>
+        Email : {{.Email}}<br/><br/>
+        Nombre total de cartes possédées :
+        <strong>{{.TotalCards}}</strong>
+      </div>
+
+      <form action="/open-pack" method="post">
+        <button class="pack-button" type="submit">
+          Ouvrir un pack
+        </button>
+      </form>
+
+      <h2>Ma collection</h2>
+
+      {{if not .Cards}}
+        <p>Aucune carte pour le moment.</p>
+      {{end}}
+
+      <div class="collection-grid">
+        {{range .Cards}}
+          <div class="card-item">
+            {{if .SpriteURL}}
+              <img src="{{.SpriteURL}}" alt="{{.Name}}">
+            {{else}}
+              <div>Image indisponible</div>
+            {{end}}
+
+            <div class="card-name">
+              {{.Name}}
+            </div>
+
+            <div class="card-id">
+              #{{.PokemonID}}
+            </div>
+          </div>
+        {{end}}
+      </div>
+
+      <div style="margin-top:30px;">
+        <a class="link" href="/logout">Se déconnecter</a>
+      </div>
+
+    </section>
+  </main>
+</body>
+</html>
